@@ -1,6 +1,9 @@
 package com.yapp.app.data.fake
 
+import com.yapp.app.domain.repository.ActivityRepository
 import com.yapp.app.domain.repository.AuthRepository
+import com.yapp.app.domain.repository.ForwardingManager
+import com.yapp.app.domain.repository.ScenarioRepository
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -14,4 +17,16 @@ abstract class FakeDataModule {
     @Binds
     @Singleton
     abstract fun bindAuthRepository(impl: FakeAuthRepository): AuthRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindScenarioRepository(impl: FakeScenarioRepository): ScenarioRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindForwardingManager(impl: FakeForwardingManager): ForwardingManager
+
+    @Binds
+    @Singleton
+    abstract fun bindActivityRepository(impl: FakeActivityRepository): ActivityRepository
 }

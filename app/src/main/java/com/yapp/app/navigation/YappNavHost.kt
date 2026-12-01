@@ -43,6 +43,7 @@ import com.yapp.app.core.designsystem.theme.YappSpacing
 import com.yapp.app.core.designsystem.theme.YappTextStyles
 import com.yapp.app.feature.auth.OtpScreen
 import com.yapp.app.feature.auth.SignInScreen
+import com.yapp.app.feature.home.HomeScreen
 import com.yapp.app.feature.onboarding.OnboardingScreen
 import com.yapp.app.feature.onboarding.SplashScreen
 
@@ -149,13 +150,15 @@ fun YappNavHost(
                         exitTransition = { YappTransitions.tabExit(reducedMotion) }
                     ) {
                         CompositionLocalProvider(LocalNavAnimatedVisibilityScope provides this) {
-                            PlaceholderRouteScreen(
-                                title = "Home",
-                                primaryAction = "Open Scenario (Busy)" to {
-                                    navController.navigate(YappRoute.Scenario("busy"))
+                            HomeScreen(
+                                onOpenScenario = { scenarioType ->
+                                    navController.navigate(YappRoute.Scenario(scenarioType.routeArg))
                                 },
-                                secondaryAction = "Open Motion Lab" to {
-                                    navController.navigate(YappRoute.MotionLab)
+                                onOpenTestCall = {
+                                    navController.navigate(YappRoute.TestCall)
+                                },
+                                onOpenStatus = {
+                                    navController.navigate(YappRoute.Status)
                                 }
                             )
                         }

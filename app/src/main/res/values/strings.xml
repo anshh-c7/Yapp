@@ -31,4 +31,18 @@
     <string name="otp_verify_action">Verify code</string>
     <string name="otp_error_mismatch">That code doesn\'t match. Try again.</string>
     <string name="otp_error_incomplete">Enter all 6 digits.</string>
+
+    <!-- Home -->
+    <string name="home_welcome">Welcome back, %1$s!</string>
+    <string name="home_shortcut_busy">Busy</string>
+    <string name="home_shortcut_no_answer">No answer</string>
+    <string name="home_shortcut_unreachable">Unreachable</string>
+    <string name="home_shortcut_test">Test</string>
+    <string name="home_write_message_title">Write a message</string>
+    <string name="home_write_message_empty">Tap to write your first greeting</string>
+    <string name="home_stats_title">Calls greeted this month</string>
+    <string name="home_empty_title">No messages yet</string>
+    <string name="home_empty_body">Write a short greeting so missed calls sound like you.</string>
+    <string name="home_error_title">Couldn\'t load your home</string>
+    <string name="home_error_retry">Try again</string>
 </resources>
