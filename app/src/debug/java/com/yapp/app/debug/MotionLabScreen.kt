@@ -10,14 +10,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.yapp.app.R
 import com.yapp.app.core.designsystem.theme.PlusJakartaSans
-import com.yapp.app.core.designsystem.theme.YappCream
+import com.yapp.app.core.designsystem.theme.YappColors
 
 @Composable
 fun MotionLabScreen(modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(YappCream),
+            .background(YappColors.Cream),
         contentAlignment = Alignment.Center
     ) {
         Text(
