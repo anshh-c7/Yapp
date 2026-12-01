@@ -8,8 +8,10 @@ import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -75,6 +77,7 @@ fun HomeScreen(
     onOpenScenario: (ScenarioType) -> Unit,
     onOpenTestCall: () -> Unit,
     onOpenStatus: () -> Unit,
+    onOpenDebugFlags: () -> Unit = {},
     modifier: Modifier = Modifier,
     viewModel: HomeViewModel = hiltViewModel()
 ) {
@@ -85,6 +88,7 @@ fun HomeScreen(
         onOpenScenario = onOpenScenario,
         onOpenTestCall = onOpenTestCall,
         onOpenStatus = onOpenStatus,
+        onOpenDebugFlags = onOpenDebugFlags,
         onRefresh = viewModel::refresh,
         onRetry = viewModel::retry,
         onEntrancePlayed = viewModel::markEntrancePlayed,
@@ -102,7 +106,8 @@ fun HomeContent(
     onRefresh: () -> Unit,
     onRetry: () -> Unit,
     onEntrancePlayed: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onOpenDebugFlags: () -> Unit = {}
 ) {
     val reducedMotion = LocalReducedMotion.current
     val pullState = rememberPullToRefreshState()
@@ -166,13 +171,14 @@ fun HomeContent(
                 onOpenScenario = onOpenScenario,
                 onOpenTestCall = onOpenTestCall,
                 onOpenStatus = onOpenStatus,
+                onOpenDebugFlags = onOpenDebugFlags,
                 onEntrancePlayed = onEntrancePlayed
             )
         }
     }
 }
 
-@OptIn(ExperimentalSharedTransitionApi::class)
+@OptIn(ExperimentalSharedTransitionApi::class, ExperimentalFoundationApi::class)
 @Composable
 private fun HomeBody(
     uiState: HomeUiState,
@@ -180,6 +186,7 @@ private fun HomeBody(
     onOpenScenario: (ScenarioType) -> Unit,
     onOpenTestCall: () -> Unit,
     onOpenStatus: () -> Unit,
+    onOpenDebugFlags: () -> Unit,
     onEntrancePlayed: () -> Unit
 ) {
     val shouldAnimate = !uiState.hasPlayedEntrance && !reducedMotion
@@ -272,7 +279,14 @@ private fun HomeBody(
             Text(
                 text = stringResource(R.string.home_welcome, uiState.userName),
                 style = YappTextStyles.Headline,
-                modifier = Modifier.weight(1f)
+                modifier = Modifier
+                    .weight(1f)
+                    .combinedClickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null,
+                        onClick = {},
+                        onLongClick = onOpenDebugFlags
+                    )
             )
             AsteriskDoodle(modifier = Modifier.size(30.dp))
         }

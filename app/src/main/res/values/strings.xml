@@ -119,4 +119,40 @@
     <string name="auth_log_out_body">You\'ll need to verify your number again to sign back in.</string>
     <string name="auth_log_out_confirm">Log out</string>
     <string name="auth_log_out_cancel">Stay signed in</string>
+
+    <!-- System states -->
+    <string name="offline_banner_text">You\'re offline. Showing saved data.</string>
+    <string name="generic_error_title">Something went wrong</string>
+    <string name="generic_error_body">Check your connection and try again.</string>
+
+    <!-- Activity -->
+    <string name="activity_title">Activity</string>
+    <string name="activity_calls_greeted">Calls greeted: %1$d</string>
+    <string name="activity_clear_log">Clear log</string>
+    <string name="activity_clear_title">Clear activity log?</string>
+    <string name="activity_clear_body">This removes your missed-call greeting history from this device.</string>
+    <string name="activity_clear_confirm">Clear log</string>
+    <string name="activity_clear_cancel">Keep log</string>
+    <string name="activity_empty_title">No missed calls yet.</string>
+    <string name="activity_empty_body">When Yapp greets a caller for you, it will show up here.</string>
+
+    <!-- Settings & Privacy -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_store_title">What we store</string>
+    <string name="settings_store_body">Your greeting message audio and scenario settings.</string>
+    <string name="settings_dont_store_title">What we don\'t store</string>
+    <string name="settings_dont_store_body">Call recordings or your contacts list.</string>
+    <string name="settings_reduce_motion">Reduce motion</string>
+    <string name="settings_forwarding_status">Forwarding status</string>
+    <string name="settings_privacy_policy">Privacy &amp; data</string>
+    <string name="settings_help">Help</string>
+    <string name="settings_help_body">Yapp only steps in when you\'re busy, don\'t answer, or are unreachable. Calls you pick up are never touched, and you can turn forwarding off anytime from Status.</string>
+    <string name="settings_delete_account">Delete account</string>
+    <string name="settings_delete_title">Delete your Yapp account?</string>
+    <string name="settings_delete_body">This deletes your greetings, activity log, and turns off forwarding.</string>
+    <string name="settings_delete_confirm">Delete account</string>
+    <string name="settings_delete_cancel">Keep account</string>
+    <string name="privacy_title">Privacy</string>
+    <string name="privacy_control_title">You stay in control</string>
+    <string name="privacy_control_body">You can turn off call forwarding or delete your account and greetings at any time with one tap.</string>
 </resources>

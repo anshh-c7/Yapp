@@ -2,6 +2,7 @@ package com.yapp.app.feature.home
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.yapp.app.data.fake.DebugFlags
 import com.yapp.app.domain.model.Scenario
 import com.yapp.app.domain.model.ScenarioType
 import com.yapp.app.domain.repository.ActivityRepository
@@ -43,7 +44,8 @@ class HomeViewModel @Inject constructor(
     private val authRepository: AuthRepository,
     private val scenarioRepository: ScenarioRepository,
     private val forwardingManager: ForwardingManager,
-    private val activityRepository: ActivityRepository
+    private val activityRepository: ActivityRepository,
+    private val debugFlags: DebugFlags
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(HomeUiState())
@@ -59,13 +61,20 @@ class HomeViewModel @Inject constructor(
                 authRepository.session,
                 scenarioRepository.scenarios(),
                 forwardingManager.state,
-                activityRepository.summary()
-            ) { user, scenarios, forwarding, activity ->
+                activityRepository.summary(),
+                debugFlags.state
+            ) { user, scenarios, forwarding, activity, flags ->
                 val latestWithText = scenarios.firstOrNull { it.text.isNotBlank() }
                 val preview = latestWithText?.let { "${it.type.label}: ${it.text}" }
                 val featured = latestWithText?.type ?: ScenarioType.Busy
+                val loadState = when {
+                    flags.forceLoading -> HomeLoadState.Loading
+                    flags.forceError -> HomeLoadState.Error
+                    flags.forceEmpty || scenarios.isEmpty() -> HomeLoadState.Empty
+                    else -> HomeLoadState.Content
+                }
                 HomeUiState(
-                    loadState = if (scenarios.isEmpty()) HomeLoadState.Empty else HomeLoadState.Content,
+                    loadState = loadState,
                     userName = user?.name ?: "Ansh",
                     isForwardingOn = forwarding.isEnabled,
                     scenarios = scenarios,
@@ -94,6 +103,7 @@ class HomeViewModel @Inject constructor(
     }
 
     fun retry() {
+        debugFlags.setForceError(false)
         _uiState.update { it.copy(loadState = HomeLoadState.Loading, errorMessage = null) }
         observeHome()
     }
