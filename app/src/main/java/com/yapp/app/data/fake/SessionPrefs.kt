@@ -18,7 +18,7 @@ private val Context.sessionDataStore: DataStore<Preferences> by preferencesDataS
 
 @Singleton
 class SessionPrefs @Inject constructor(
-    @ApplicationContext private val context: Context
+    @param:ApplicationContext private val context: Context
 ) {
     private val seenOnboardingKey = booleanPreferencesKey("seen_onboarding")
     private val userIdKey = stringPreferencesKey("user_id")

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Hard offset shadow -->
+    <path
+        android:fillColor="#111111"
+        android:pathData="M34,34 L78,34 Q86,34 86,42 L86,66 Q86,74 78,74 L52,74 L38,85 L40,74 L34,74 Q26,74 26,66 L26,42 Q26,34 34,34 Z" />
+    <!-- Speech bubble face -->
+    <path
+        android:fillColor="#FFF6E5"
+        android:strokeColor="#111111"
+        android:strokeWidth="4"
+        android:strokeLineJoin="round"
+        android:pathData="M31,30 L75,30 Q83,30 83,38 L83,62 Q83,70 75,70 L49,70 L35,81 L37,70 L31,70 Q23,70 23,62 L23,38 Q23,30 31,30 Z" />
+    <!-- Three yap dots -->
+    <path
+        android:fillColor="#FF6A2B"
+        android:strokeColor="#111111"
+        android:strokeWidth="2"
+        android:pathData="M40,50 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0" />
+    <path
+        android:fillColor="#111111"
+        android:pathData="M53,50 m-3.5,0 a3.5,3.5 0 1,0 7,0 a3.5,3.5 0 1,0 -7,0" />
+    <path
+        android:fillColor="#111111"
+        android:pathData="M66,50 m-3.5,0 a3.5,3.5 0 1,0 7,0 a3.5,3.5 0 1,0 -7,0" />
+</vector>

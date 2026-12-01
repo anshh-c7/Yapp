@@ -22,7 +22,7 @@ val LocalReducedMotion = compositionLocalOf { false }
 
 @Singleton
 class MotionPrefs @Inject constructor(
-    @ApplicationContext private val context: Context
+    @param:ApplicationContext private val context: Context
 ) {
     private val reduceMotionKey = booleanPreferencesKey("reduce_motion_in_app")
     private val debugOverride = MutableStateFlow<Boolean?>(null)

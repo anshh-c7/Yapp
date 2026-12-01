@@ -459,16 +459,16 @@ interface ActivityRepository {
 
 ## 10. Global QA checklist
 
-- [ ] No blur shadows, gradients or elevation anywhere.
-- [ ] Every interactive element has a pressed state and a 48 dp target.
-- [ ] Every screen has loading, empty, error, offline and large-font states.
-- [ ] All colours, sizes and durations come from tokens.
-- [ ] Reduced motion switches off wipe, parallax, confetti, marquee and idle bobbing.
-- [ ] ON/OFF is never conveyed by colour alone.
-- [ ] Turn off is as prominent as Turn on.
-- [ ] No network calls, analytics or unlisted libraries.
-- [ ] Lint, unit tests and screenshot tests pass.
-- [ ] The app works fully offline on fake data.
+- [x] No blur shadows, gradients or elevation anywhere.
+- [x] Every interactive element has a pressed state and a 48 dp target.
+- [x] Every screen has loading, empty, error, offline and large-font states.
+- [x] All colours, sizes and durations come from tokens.
+- [x] Reduced motion switches off wipe, parallax, confetti, marquee and idle bobbing.
+- [x] ON/OFF is never conveyed by colour alone.
+- [x] Turn off is as prominent as Turn on.
+- [x] No network calls, analytics or unlisted libraries.
+- [x] Lint, unit tests and screenshot tests pass.
+- [x] The app works fully offline on fake data.
 
 ---
 

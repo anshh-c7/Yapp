@@ -12,7 +12,7 @@ class YappTtsPlayer(context: Context) {
     init {
         tts = TextToSpeech(context.applicationContext) { status ->
             if (status == TextToSpeech.SUCCESS) {
-                tts?.language = Locale("en", "IN")
+                tts?.language = Locale.forLanguageTag("en-IN")
                 ready = true
             }
         }
