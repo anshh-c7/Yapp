@@ -1,0 +1,327 @@
+package com.yapp.app.navigation
+
+import androidx.compose.animation.AnimatedVisibilityScope
+import androidx.compose.animation.ExperimentalSharedTransitionApi
+import androidx.compose.animation.SharedTransitionLayout
+import androidx.compose.animation.SharedTransitionScope
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.navigation.NavDestination.Companion.hasRoute
+import androidx.navigation.NavGraphBuilder
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.toRoute
+import com.yapp.app.core.designsystem.components.BrutalButton
+import com.yapp.app.core.designsystem.components.BrutalButtonVariant
+import com.yapp.app.core.designsystem.components.FloatingNavBar
+import com.yapp.app.core.designsystem.components.YappNavTab
+import com.yapp.app.core.designsystem.motion.BrutalWipeOverlay
+import com.yapp.app.core.designsystem.motion.LocalReducedMotion
+import com.yapp.app.core.designsystem.motion.WipeController
+import com.yapp.app.core.designsystem.motion.rememberWipeController
+import com.yapp.app.core.designsystem.theme.YappColors
+import com.yapp.app.core.designsystem.theme.YappSpacing
+import com.yapp.app.core.designsystem.theme.YappTextStyles
+
+@OptIn(ExperimentalSharedTransitionApi::class)
+val LocalSharedTransitionScope = compositionLocalOf<SharedTransitionScope?> { null }
+
+val LocalNavAnimatedVisibilityScope = compositionLocalOf<AnimatedVisibilityScope?> { null }
+
+val LocalWipeController = compositionLocalOf<WipeController?> { null }
+
+@OptIn(ExperimentalSharedTransitionApi::class)
+@Composable
+fun YappNavHost(
+    modifier: Modifier = Modifier,
+    startDestination: YappRoute = YappRoute.Home,
+    navController: NavHostController = rememberNavController(),
+    debugDestinations: NavGraphBuilder.(NavHostController, WipeController) -> Unit = { _, _ -> }
+) {
+    val reducedMotion = LocalReducedMotion.current
+    val wipeController = rememberWipeController(reducedMotion = reducedMotion)
+    val backStackEntry by navController.currentBackStackEntryAsState()
+    val currentDest = backStackEntry?.destination
+
+    val currentTab = when {
+        currentDest?.hasRoute<YappRoute.Home>() == true -> YappNavTab.Home
+        currentDest?.hasRoute<YappRoute.Activity>() == true -> YappNavTab.Activity
+        currentDest?.hasRoute<YappRoute.Settings>() == true -> YappNavTab.Settings
+        else -> null
+    }
+
+    SharedTransitionLayout(modifier = modifier.fillMaxSize()) {
+        CompositionLocalProvider(
+            LocalSharedTransitionScope provides this,
+            LocalWipeController provides wipeController
+        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(YappColors.Cream)
+            ) {
+                NavHost(
+                    navController = navController,
+                    startDestination = startDestination,
+                    enterTransition = { YappTransitions.slapInEnter(reducedMotion) },
+                    exitTransition = { YappTransitions.slapInExit(reducedMotion) },
+                    popEnterTransition = { YappTransitions.slapOutPopEnter(reducedMotion) },
+                    popExitTransition = { YappTransitions.slapOutPopExit(reducedMotion) },
+                    modifier = Modifier.fillMaxSize()
+                ) {
+                    composable<YappRoute.Splash> {
+                        CompositionLocalProvider(LocalNavAnimatedVisibilityScope provides this) {
+                            PlaceholderRouteScreen(
+                                title = "Splash",
+                                primaryAction = "Continue to Onboarding" to {
+                                    navController.navigate(YappRoute.Onboarding) {
+                                        popUpTo<YappRoute.Splash> { inclusive = true }
+                                    }
+                                }
+                            )
+                        }
+                    }
+
+                    composable<YappRoute.Onboarding> {
+                        CompositionLocalProvider(LocalNavAnimatedVisibilityScope provides this) {
+                            PlaceholderRouteScreen(
+                                title = "Onboarding",
+                                primaryAction = "Sign in" to {
+                                    wipeController.navigateWithWipe {
+                                        navController.navigate(YappRoute.SignIn)
+                                    }
+                                }
+                            )
+                        }
+                    }
+
+                    composable<YappRoute.SignIn> {
+                        CompositionLocalProvider(LocalNavAnimatedVisibilityScope provides this) {
+                            PlaceholderRouteScreen(
+                                title = "Sign in",
+                                primaryAction = "Send OTP" to {
+                                    wipeController.navigateWithWipe {
+                                        navController.navigate(YappRoute.Otp("+91 9876543210"))
+                                    }
+                                }
+                            )
+                        }
+                    }
+
+                    composable<YappRoute.Otp> { entry ->
+                        val args = entry.toRoute<YappRoute.Otp>()
+                        CompositionLocalProvider(LocalNavAnimatedVisibilityScope provides this) {
+                            PlaceholderRouteScreen(
+                                title = "OTP (${args.phone})",
+                                primaryAction = "Verify & Enter Home" to {
+                                    wipeController.navigateWithWipe {
+                                        navController.navigate(YappRoute.Home) {
+                                            popUpTo<YappRoute.Onboarding> { inclusive = true }
+                                        }
+                                    }
+                                }
+                            )
+                        }
+                    }
+
+                    composable<YappRoute.Home>(
+                        enterTransition = { YappTransitions.tabEnter(reducedMotion) },
+                        exitTransition = { YappTransitions.tabExit(reducedMotion) }
+                    ) {
+                        CompositionLocalProvider(LocalNavAnimatedVisibilityScope provides this) {
+                            PlaceholderRouteScreen(
+                                title = "Home",
+                                primaryAction = "Open Scenario (Busy)" to {
+                                    navController.navigate(YappRoute.Scenario("busy"))
+                                },
+                                secondaryAction = "Open Motion Lab" to {
+                                    navController.navigate(YappRoute.MotionLab)
+                                }
+                            )
+                        }
+                    }
+
+                    composable<YappRoute.Scenario> { entry ->
+                        val args = entry.toRoute<YappRoute.Scenario>()
+                        CompositionLocalProvider(LocalNavAnimatedVisibilityScope provides this) {
+                            PlaceholderRouteScreen(
+                                title = "Scenario: ${args.type}",
+                                primaryAction = "Pick Voice" to {
+                                    navController.navigate(YappRoute.Voices(args.type))
+                                },
+                                secondaryAction = "Back" to { navController.popBackStack() }
+                            )
+                        }
+                    }
+
+                    composable<YappRoute.Voices> { entry ->
+                        val args = entry.toRoute<YappRoute.Voices>()
+                        CompositionLocalProvider(LocalNavAnimatedVisibilityScope provides this) {
+                            PlaceholderRouteScreen(
+                                title = "Voices (${args.type})",
+                                primaryAction = "Continue to Setup" to {
+                                    navController.navigate(YappRoute.Setup)
+                                },
+                                secondaryAction = "Back" to { navController.popBackStack() }
+                            )
+                        }
+                    }
+
+                    composable<YappRoute.Setup> {
+                        CompositionLocalProvider(LocalNavAnimatedVisibilityScope provides this) {
+                            PlaceholderRouteScreen(
+                                title = "Setup & Consent",
+                                primaryAction = "Test Call" to {
+                                    wipeController.navigateWithWipe {
+                                        navController.navigate(YappRoute.TestCall)
+                                    }
+                                },
+                                secondaryAction = "Back" to { navController.popBackStack() }
+                            )
+                        }
+                    }
+
+                    composable<YappRoute.TestCall> {
+                        CompositionLocalProvider(LocalNavAnimatedVisibilityScope provides this) {
+                            PlaceholderRouteScreen(
+                                title = "Test Call",
+                                primaryAction = "View Status" to {
+                                    navController.navigate(YappRoute.Status)
+                                },
+                                secondaryAction = "Back" to { navController.popBackStack() }
+                            )
+                        }
+                    }
+
+                    composable<YappRoute.Status> {
+                        CompositionLocalProvider(LocalNavAnimatedVisibilityScope provides this) {
+                            PlaceholderRouteScreen(
+                                title = "Forwarding Status",
+                                secondaryAction = "Back" to { navController.popBackStack() }
+                            )
+                        }
+                    }
+
+                    composable<YappRoute.Activity>(
+                        enterTransition = { YappTransitions.tabEnter(reducedMotion) },
+                        exitTransition = { YappTransitions.tabExit(reducedMotion) }
+                    ) {
+                        CompositionLocalProvider(LocalNavAnimatedVisibilityScope provides this) {
+                            PlaceholderRouteScreen(title = "Activity")
+                        }
+                    }
+
+                    composable<YappRoute.Settings>(
+                        enterTransition = { YappTransitions.tabEnter(reducedMotion) },
+                        exitTransition = { YappTransitions.tabExit(reducedMotion) }
+                    ) {
+                        CompositionLocalProvider(LocalNavAnimatedVisibilityScope provides this) {
+                            PlaceholderRouteScreen(
+                                title = "Settings",
+                                primaryAction = "Privacy" to {
+                                    navController.navigate(YappRoute.Privacy)
+                                },
+                                secondaryAction = "Open Component Gallery" to {
+                                    navController.navigate(YappRoute.ComponentGallery)
+                                }
+                            )
+                        }
+                    }
+
+                    composable<YappRoute.Privacy> {
+                        CompositionLocalProvider(LocalNavAnimatedVisibilityScope provides this) {
+                            PlaceholderRouteScreen(
+                                title = "Privacy",
+                                secondaryAction = "Back" to { navController.popBackStack() }
+                            )
+                        }
+                    }
+
+                    debugDestinations(navController, wipeController)
+                }
+
+                if (currentTab != null) {
+                    FloatingNavBar(
+                        selectedTab = currentTab,
+                        onTabSelected = { tab ->
+                            val target: YappRoute = when (tab) {
+                                YappNavTab.Home -> YappRoute.Home
+                                YappNavTab.Activity -> YappRoute.Activity
+                                YappNavTab.Settings -> YappRoute.Settings
+                            }
+                            navController.navigate(target) {
+                                popUpTo<YappRoute.Home> { saveState = true }
+                                launchSingleTop = true
+                                restoreState = true
+                            }
+                        },
+                        reducedMotion = reducedMotion,
+                        modifier = Modifier
+                            .align(Alignment.BottomCenter)
+                            .navigationBarsPadding()
+                            .padding(bottom = YappSpacing.Base)
+                    )
+                }
+
+                BrutalWipeOverlay(controller = wipeController)
+            }
+        }
+    }
+}
+
+@Composable
+private fun PlaceholderRouteScreen(
+    title: String,
+    primaryAction: Pair<String, () -> Unit>? = null,
+    secondaryAction: Pair<String, () -> Unit>? = null
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(YappColors.Cream)
+            .safeDrawingPadding()
+            .padding(horizontal = YappSpacing.ScreenHorizontal, vertical = YappSpacing.Xl),
+        verticalArrangement = Arrangement.spacedBy(YappSpacing.Base)
+    ) {
+        Text(text = title, style = YappTextStyles.Display)
+        Text(
+            text = "Placeholder screen wired into YappNavHost.",
+            style = YappTextStyles.Body.copy(color = YappColors.Muted)
+        )
+        Spacer(Modifier.height(YappSpacing.Sm))
+        if (primaryAction != null) {
+            BrutalButton(
+                text = primaryAction.first,
+                onClick = primaryAction.second,
+                modifier = Modifier.fillMaxWidth()
+            )
+        }
+        if (secondaryAction != null) {
+            BrutalButton(
+                text = secondaryAction.first,
+                onClick = secondaryAction.second,
+                variant = BrutalButtonVariant.Secondary,
+                modifier = Modifier.fillMaxWidth()
+            )
+        }
+    }
+}

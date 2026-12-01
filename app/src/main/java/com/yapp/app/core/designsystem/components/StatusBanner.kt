@@ -1,6 +1,5 @@
 package com.yapp.app.core.designsystem.components
 
-import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
@@ -24,6 +23,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.yapp.app.core.designsystem.motion.BrutalMarquee
 import com.yapp.app.core.designsystem.theme.YappColors
 import com.yapp.app.core.designsystem.theme.YappShapes
 import com.yapp.app.core.designsystem.theme.YappSpacing
@@ -73,14 +73,12 @@ fun StatusBanner(
                 tint = YappColors.Ink,
                 modifier = Modifier.size(20.dp)
             )
-            if (isForwardingOn && !reducedMotion) {
-                Text(
-                    text = "$marqueeText   •   $marqueeText   •   ",
+            if (isForwardingOn) {
+                BrutalMarquee(
+                    text = marqueeText,
                     style = YappTextStyles.Label,
-                    maxLines = 1,
-                    modifier = Modifier
-                        .weight(1f)
-                        .basicMarquee(iterations = Int.MAX_VALUE)
+                    reducedMotion = reducedMotion,
+                    modifier = Modifier.weight(1f)
                 )
             } else {
                 Text(
