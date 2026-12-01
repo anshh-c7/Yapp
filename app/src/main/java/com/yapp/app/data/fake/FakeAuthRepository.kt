@@ -37,6 +37,12 @@ class FakeAuthRepository @Inject constructor(
         }
     }
 
+    override suspend fun logout(): Result<Unit> {
+        delay(250L)
+        sessionPrefs.clearSession()
+        return Result.success(Unit)
+    }
+
     override suspend fun deleteAccount(): Result<Unit> {
         delay(400L)
         sessionPrefs.clearSession()

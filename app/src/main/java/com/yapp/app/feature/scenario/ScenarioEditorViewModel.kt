@@ -119,7 +119,8 @@ class ScenarioEditorViewModel @Inject constructor(
     fun save(
         emptyError: String,
         tooLongError: String,
-        rejectedError: String
+        rejectedError: String,
+        onSaved: () -> Unit = {}
     ) {
         val state = _uiState.value
         val trimmed = state.text.trim()
@@ -161,8 +162,9 @@ class ScenarioEditorViewModel @Inject constructor(
                         toastVisible = true
                     )
                 }
-                delay(1800L)
+                delay(900L)
                 _uiState.update { it.copy(isSavedMorph = false) }
+                onSaved()
             } else {
                 _uiState.update {
                     it.copy(

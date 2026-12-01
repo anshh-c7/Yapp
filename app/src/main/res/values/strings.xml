@@ -71,4 +71,52 @@
     <string name="voices_subtitle">Tap play to hear how your greeting sounds.</string>
     <string name="voices_use_this">Use this voice</string>
     <string name="voices_in_use">Selected</string>
+
+    <!-- Setup & Consent -->
+    <string name="setup_step_1_title">Here\'s what will happen.</string>
+    <string name="setup_step_1_body">When you don\'t answer, your calls go to our number, which plays your message.</string>
+    <string name="setup_step_1_safe">Calls you answer are never touched.</string>
+    <string name="setup_step_2_title">These are the exact codes.</string>
+    <string name="setup_step_2_note">You can turn this off any time.</string>
+    <string name="setup_step_3_title">Allow Yapp to set this up.</string>
+    <string name="setup_step_3_sim_label">Active SIM</string>
+    <string name="setup_sim_1">SIM 1 • Airtel</string>
+    <string name="setup_sim_2">SIM 2 • Jio</string>
+    <string name="setup_sim_sheet_title">Choose SIM</string>
+    <string name="setup_sim_sheet_body">Pick which SIM card should forward missed calls to Yapp.</string>
+    <string name="setup_perm_sheet_title">Why Yapp needs phone permission</string>
+    <string name="setup_perm_sheet_body">Yapp only uses the call-forwarding permission to dial your carrier\'s forwarding codes when you turn it on or off.</string>
+    <string name="setup_perm_allow">Allow and turn on</string>
+    <string name="setup_next">Continue</string>
+    <string name="setup_turn_on">Turn on</string>
+    <string name="setup_not_now">Not now</string>
+
+    <!-- Test call -->
+    <string name="testcall_title">Test your greeting</string>
+    <string name="testcall_instruction">Ask a friend to call you and don\'t pick up.</string>
+    <string name="testcall_waiting">Waiting for call…</string>
+    <string name="testcall_received">Call received!</string>
+    <string name="testcall_played">Greeting played</string>
+    <string name="testcall_played_sub">Your callers will hear your custom greeting.</string>
+    <string name="testcall_failed">Didn\'t work</string>
+    <string name="testcall_try_again">Try again</string>
+    <string name="testcall_view_status">View status</string>
+    <string name="testcall_simulate_fail">Simulate failure</string>
+
+    <!-- Status & Turn off -->
+    <string name="status_title">Forwarding status</string>
+    <string name="status_turn_off_all">Turn off all</string>
+    <string name="status_turn_on_all">Turn on</string>
+    <string name="status_run_setup">Set up forwarding</string>
+    <string name="status_dialog_title">Turn off Yapp?</string>
+    <string name="status_dialog_body">Your calls will go back to the operator\'s messages.</string>
+    <string name="status_dialog_confirm">Turn off all</string>
+    <string name="status_dialog_cancel">Keep Yapp on</string>
+
+    <!-- Auth / Log out -->
+    <string name="auth_log_out">Log out</string>
+    <string name="auth_log_out_title">Log out of Yapp?</string>
+    <string name="auth_log_out_body">You\'ll need to verify your number again to sign back in.</string>
+    <string name="auth_log_out_confirm">Log out</string>
+    <string name="auth_log_out_cancel">Stay signed in</string>
 </resources>

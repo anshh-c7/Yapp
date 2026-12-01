@@ -4,6 +4,7 @@ import com.yapp.app.domain.repository.ActivityRepository
 import com.yapp.app.domain.repository.AuthRepository
 import com.yapp.app.domain.repository.ForwardingManager
 import com.yapp.app.domain.repository.ScenarioRepository
+import com.yapp.app.domain.repository.TestCallRepository
 import com.yapp.app.domain.repository.VoiceRepository
 import dagger.Binds
 import dagger.Module
@@ -34,4 +35,8 @@ abstract class FakeDataModule {
     @Binds
     @Singleton
     abstract fun bindVoiceRepository(impl: FakeVoiceRepository): VoiceRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindTestCallRepository(impl: FakeTestCallRepository): TestCallRepository
 }

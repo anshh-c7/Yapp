@@ -20,6 +20,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -33,6 +37,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.yapp.app.core.designsystem.components.BrutalButton
 import com.yapp.app.core.designsystem.components.BrutalButtonVariant
+import com.yapp.app.core.designsystem.components.BrutalDialog
 import com.yapp.app.core.designsystem.components.FloatingNavBar
 import com.yapp.app.core.designsystem.components.YappNavTab
 import com.yapp.app.core.designsystem.motion.BrutalWipeOverlay
@@ -43,11 +48,15 @@ import com.yapp.app.core.designsystem.theme.YappColors
 import com.yapp.app.core.designsystem.theme.YappSpacing
 import com.yapp.app.core.designsystem.theme.YappTextStyles
 import com.yapp.app.feature.auth.OtpScreen
+import com.yapp.app.feature.auth.SessionLogoutViewModel
 import com.yapp.app.feature.auth.SignInScreen
 import com.yapp.app.feature.home.HomeScreen
 import com.yapp.app.feature.onboarding.OnboardingScreen
 import com.yapp.app.feature.onboarding.SplashScreen
 import com.yapp.app.feature.scenario.ScenarioEditorScreen
+import com.yapp.app.feature.setup.SetupScreen
+import com.yapp.app.feature.status.StatusScreen
+import com.yapp.app.feature.testcall.TestCallScreen
 import com.yapp.app.feature.voices.VoicePickerScreen
 
 @OptIn(ExperimentalSharedTransitionApi::class)
@@ -177,6 +186,9 @@ fun YappNavHost(
                                 onChooseVoice = { type, _ ->
                                     navController.navigate(YappRoute.Voices(type.routeArg))
                                 },
+                                onSaved = {
+                                    navController.popBackStack(YappRoute.Home, inclusive = false)
+                                },
                                 onBack = { navController.popBackStack() }
                             )
                         }
@@ -198,35 +210,37 @@ fun YappNavHost(
 
                     composable<YappRoute.Setup> {
                         CompositionLocalProvider(LocalNavAnimatedVisibilityScope provides this) {
-                            PlaceholderRouteScreen(
-                                title = "Setup & Consent",
-                                primaryAction = "Test Call" to {
+                            SetupScreen(
+                                onFinished = {
                                     wipeController.navigateWithWipe {
-                                        navController.navigate(YappRoute.TestCall)
+                                        navController.navigate(YappRoute.TestCall) {
+                                            popUpTo<YappRoute.Setup> { inclusive = true }
+                                        }
                                     }
                                 },
-                                secondaryAction = "Back" to { navController.popBackStack() }
+                                onNotNow = { navController.popBackStack() }
                             )
                         }
                     }
 
                     composable<YappRoute.TestCall> {
                         CompositionLocalProvider(LocalNavAnimatedVisibilityScope provides this) {
-                            PlaceholderRouteScreen(
-                                title = "Test Call",
-                                primaryAction = "View Status" to {
+                            TestCallScreen(
+                                onOpenStatus = {
                                     navController.navigate(YappRoute.Status)
                                 },
-                                secondaryAction = "Back" to { navController.popBackStack() }
+                                onBack = { navController.popBackStack() }
                             )
                         }
                     }
 
                     composable<YappRoute.Status> {
                         CompositionLocalProvider(LocalNavAnimatedVisibilityScope provides this) {
-                            PlaceholderRouteScreen(
-                                title = "Forwarding Status",
-                                secondaryAction = "Back" to { navController.popBackStack() }
+                            StatusScreen(
+                                onRunSetup = {
+                                    navController.navigate(YappRoute.Setup)
+                                },
+                                onBack = { navController.popBackStack() }
                             )
                         }
                     }
@@ -244,16 +258,39 @@ fun YappNavHost(
                         enterTransition = { YappTransitions.tabEnter(reducedMotion) },
                         exitTransition = { YappTransitions.tabExit(reducedMotion) }
                     ) {
+                        val logoutViewModel: SessionLogoutViewModel = hiltViewModel()
+                        var showLogoutDialog by remember { mutableStateOf(false) }
                         CompositionLocalProvider(LocalNavAnimatedVisibilityScope provides this) {
-                            PlaceholderRouteScreen(
-                                title = "Settings",
-                                primaryAction = "Privacy" to {
-                                    navController.navigate(YappRoute.Privacy)
-                                },
-                                secondaryAction = "Open Component Gallery" to {
-                                    navController.navigate(YappRoute.ComponentGallery)
+                            Box(modifier = Modifier.fillMaxSize()) {
+                                PlaceholderRouteScreen(
+                                    title = "Settings",
+                                    primaryAction = "Privacy" to {
+                                        navController.navigate(YappRoute.Privacy)
+                                    },
+                                    secondaryAction = "Log out" to {
+                                        showLogoutDialog = true
+                                    }
+                                )
+                                if (showLogoutDialog) {
+                                    BrutalDialog(
+                                        title = "Log out of Yapp?",
+                                        body = "You'll need to verify your number again to sign back in.",
+                                        confirmText = "Log out",
+                                        dismissText = "Stay signed in",
+                                        onConfirm = {
+                                            showLogoutDialog = false
+                                            logoutViewModel.logout {
+                                                wipeController.navigateWithWipe {
+                                                    navController.navigate(YappRoute.SignIn) {
+                                                        popUpTo(0) { inclusive = true }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        onDismiss = { showLogoutDialog = false }
+                                    )
                                 }
-                            )
+                            }
                         }
                     }
 

@@ -68,6 +68,7 @@ import kotlinx.coroutines.delay
 fun ScenarioEditorScreen(
     selectedVoiceId: String?,
     onChooseVoice: (ScenarioType, Language) -> Unit,
+    onSaved: () -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: ScenarioEditorViewModel = hiltViewModel()
@@ -110,7 +111,7 @@ fun ScenarioEditorScreen(
         onTemplateSelected = viewModel::onTemplateSelected,
         onChooseVoice = { onChooseVoice(uiState.type, uiState.language) },
         onTogglePreview = { viewModel.setPreviewPlaying(!uiState.isPreviewPlaying) },
-        onSave = { viewModel.save(emptyErr, tooLongErr, rejectedErr) },
+        onSave = { viewModel.save(emptyErr, tooLongErr, rejectedErr, onSaved = onSaved) },
         onDismissToast = viewModel::dismissToast,
         modifier = modifier
     )
