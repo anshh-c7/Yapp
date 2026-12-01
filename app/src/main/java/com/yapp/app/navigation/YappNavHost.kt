@@ -20,6 +20,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavDestination.Companion.hasRoute
@@ -46,6 +47,8 @@ import com.yapp.app.feature.auth.SignInScreen
 import com.yapp.app.feature.home.HomeScreen
 import com.yapp.app.feature.onboarding.OnboardingScreen
 import com.yapp.app.feature.onboarding.SplashScreen
+import com.yapp.app.feature.scenario.ScenarioEditorScreen
+import com.yapp.app.feature.voices.VoicePickerScreen
 
 @OptIn(ExperimentalSharedTransitionApi::class)
 val LocalSharedTransitionScope = compositionLocalOf<SharedTransitionScope?> { null }
@@ -165,27 +168,30 @@ fun YappNavHost(
                     }
 
                     composable<YappRoute.Scenario> { entry ->
-                        val args = entry.toRoute<YappRoute.Scenario>()
+                        val selectedVoiceId by entry.savedStateHandle
+                            .getStateFlow<String?>("selected_voice_id", null)
+                            .collectAsStateWithLifecycle()
                         CompositionLocalProvider(LocalNavAnimatedVisibilityScope provides this) {
-                            PlaceholderRouteScreen(
-                                title = "Scenario: ${args.type}",
-                                primaryAction = "Pick Voice" to {
-                                    navController.navigate(YappRoute.Voices(args.type))
+                            ScenarioEditorScreen(
+                                selectedVoiceId = selectedVoiceId,
+                                onChooseVoice = { type, _ ->
+                                    navController.navigate(YappRoute.Voices(type.routeArg))
                                 },
-                                secondaryAction = "Back" to { navController.popBackStack() }
+                                onBack = { navController.popBackStack() }
                             )
                         }
                     }
 
-                    composable<YappRoute.Voices> { entry ->
-                        val args = entry.toRoute<YappRoute.Voices>()
+                    composable<YappRoute.Voices> {
                         CompositionLocalProvider(LocalNavAnimatedVisibilityScope provides this) {
-                            PlaceholderRouteScreen(
-                                title = "Voices (${args.type})",
-                                primaryAction = "Continue to Setup" to {
-                                    navController.navigate(YappRoute.Setup)
+                            VoicePickerScreen(
+                                onVoiceChosen = { voiceId ->
+                                    navController.previousBackStackEntry
+                                        ?.savedStateHandle
+                                        ?.set("selected_voice_id", voiceId)
+                                    navController.popBackStack()
                                 },
-                                secondaryAction = "Back" to { navController.popBackStack() }
+                                onBack = { navController.popBackStack() }
                             )
                         }
                     }

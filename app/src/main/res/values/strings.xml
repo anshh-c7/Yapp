@@ -45,4 +45,30 @@
     <string name="home_empty_body">Write a short greeting so missed calls sound like you.</string>
     <string name="home_error_title">Couldn\'t load your home</string>
     <string name="home_error_retry">Try again</string>
+
+    <!-- Scenario editor -->
+    <string name="scenario_busy_title">When you\'re busy</string>
+    <string name="scenario_no_answer_title">When you don\'t answer</string>
+    <string name="scenario_unreachable_title">When you\'re unreachable</string>
+    <string name="scenario_field_label">What should callers hear?</string>
+    <string name="scenario_field_placeholder">Hey! I\'m away from my phone right now…</string>
+    <string name="scenario_language_label">Language</string>
+    <string name="scenario_templates_label">Quick templates</string>
+    <string name="scenario_voice_label">Voice style</string>
+    <string name="scenario_choose_voice">Choose voice</string>
+    <string name="scenario_preview">Preview</string>
+    <string name="scenario_stop_preview">Stop</string>
+    <string name="scenario_save_message">Save message</string>
+    <string name="scenario_saved_badge">Saved!</string>
+    <string name="scenario_saved_toast">Greeting saved!</string>
+    <string name="scenario_error_empty">Write a short message first.</string>
+    <string name="scenario_error_too_long">Keep it under 160 characters.</string>
+    <string name="scenario_error_rejected">That phrase can\'t be used in a greeting. Try rewording it.</string>
+    <string name="scenario_back">Back</string>
+
+    <!-- Voice picker -->
+    <string name="voices_title">Pick a voice</string>
+    <string name="voices_subtitle">Tap play to hear how your greeting sounds.</string>
+    <string name="voices_use_this">Use this voice</string>
+    <string name="voices_in_use">Selected</string>
 </resources>

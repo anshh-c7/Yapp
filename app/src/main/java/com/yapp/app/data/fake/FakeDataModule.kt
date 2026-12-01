@@ -4,6 +4,7 @@ import com.yapp.app.domain.repository.ActivityRepository
 import com.yapp.app.domain.repository.AuthRepository
 import com.yapp.app.domain.repository.ForwardingManager
 import com.yapp.app.domain.repository.ScenarioRepository
+import com.yapp.app.domain.repository.VoiceRepository
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -29,4 +30,8 @@ abstract class FakeDataModule {
     @Binds
     @Singleton
     abstract fun bindActivityRepository(impl: FakeActivityRepository): ActivityRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindVoiceRepository(impl: FakeVoiceRepository): VoiceRepository
 }
