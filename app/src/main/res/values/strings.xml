@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Yapp</string>
+    <string name="debug_component_gallery_title">Component Gallery</string>
+    <string name="debug_motion_lab_title">Motion Lab</string>
+</resources>
