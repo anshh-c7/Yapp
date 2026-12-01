@@ -34,7 +34,7 @@ class MainActivity : ComponentActivity() {
             YappTheme {
                 CompositionLocalProvider(LocalReducedMotion provides reducedMotion) {
                     YappNavHost(
-                        startDestination = if (BuildConfig.DEBUG) YappRoute.MotionLab else YappRoute.Home,
+                        startDestination = YappRoute.Splash,
                         debugDestinations = { navController, wipeController ->
                             registerDebugDestinations(
                                 navController = navController,

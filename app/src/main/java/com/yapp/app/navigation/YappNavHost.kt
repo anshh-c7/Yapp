@@ -41,6 +41,10 @@ import com.yapp.app.core.designsystem.motion.rememberWipeController
 import com.yapp.app.core.designsystem.theme.YappColors
 import com.yapp.app.core.designsystem.theme.YappSpacing
 import com.yapp.app.core.designsystem.theme.YappTextStyles
+import com.yapp.app.feature.auth.OtpScreen
+import com.yapp.app.feature.auth.SignInScreen
+import com.yapp.app.feature.onboarding.OnboardingScreen
+import com.yapp.app.feature.onboarding.SplashScreen
 
 @OptIn(ExperimentalSharedTransitionApi::class)
 val LocalSharedTransitionScope = compositionLocalOf<SharedTransitionScope?> { null }
@@ -90,10 +94,9 @@ fun YappNavHost(
                 ) {
                     composable<YappRoute.Splash> {
                         CompositionLocalProvider(LocalNavAnimatedVisibilityScope provides this) {
-                            PlaceholderRouteScreen(
-                                title = "Splash",
-                                primaryAction = "Continue to Onboarding" to {
-                                    navController.navigate(YappRoute.Onboarding) {
+                            SplashScreen(
+                                onNavigate = { destination ->
+                                    navController.navigate(destination) {
                                         popUpTo<YappRoute.Splash> { inclusive = true }
                                     }
                                 }
@@ -103,11 +106,12 @@ fun YappNavHost(
 
                     composable<YappRoute.Onboarding> {
                         CompositionLocalProvider(LocalNavAnimatedVisibilityScope provides this) {
-                            PlaceholderRouteScreen(
-                                title = "Onboarding",
-                                primaryAction = "Sign in" to {
+                            OnboardingScreen(
+                                onSignIn = {
                                     wipeController.navigateWithWipe {
-                                        navController.navigate(YappRoute.SignIn)
+                                        navController.navigate(YappRoute.SignIn) {
+                                            popUpTo<YappRoute.Onboarding> { inclusive = true }
+                                        }
                                     }
                                 }
                             )
@@ -116,26 +120,23 @@ fun YappNavHost(
 
                     composable<YappRoute.SignIn> {
                         CompositionLocalProvider(LocalNavAnimatedVisibilityScope provides this) {
-                            PlaceholderRouteScreen(
-                                title = "Sign in",
-                                primaryAction = "Send OTP" to {
+                            SignInScreen(
+                                onOtpSent = { phone ->
                                     wipeController.navigateWithWipe {
-                                        navController.navigate(YappRoute.Otp("+91 9876543210"))
+                                        navController.navigate(YappRoute.Otp(phone))
                                     }
                                 }
                             )
                         }
                     }
 
-                    composable<YappRoute.Otp> { entry ->
-                        val args = entry.toRoute<YappRoute.Otp>()
+                    composable<YappRoute.Otp> {
                         CompositionLocalProvider(LocalNavAnimatedVisibilityScope provides this) {
-                            PlaceholderRouteScreen(
-                                title = "OTP (${args.phone})",
-                                primaryAction = "Verify & Enter Home" to {
+                            OtpScreen(
+                                onVerified = {
                                     wipeController.navigateWithWipe {
                                         navController.navigate(YappRoute.Home) {
-                                            popUpTo<YappRoute.Onboarding> { inclusive = true }
+                                            popUpTo<YappRoute.SignIn> { inclusive = true }
                                         }
                                     }
                                 }
