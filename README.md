@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="Yapp%20Stash/YappBanner.svg" alt="Yapp: let your phone do the yapping" width="100%">
+  <img src="yapp-stash/YappBanner.svg" alt="Yapp: let your phone do the yapping" width="100%">
 </p>
 
 ## 🟠 What is Yapp?
@@ -63,19 +63,19 @@ Pick the one that feels like you. The same character shows up as your home scree
 
 <table align="center">
   <tr>
-    <td align="center"><img src="Yapp%20Stash/characters/Ringo(main).png" width="50" alt="Ringo"><br><b>Ringo</b><br><sub>Always on the line</sub></td>
-    <td align="center"><img src="Yapp%20Stash/characters/jazz.png" width="50" alt="Jazz"><br><b>Jazz</b><br><sub>Smooth talker</sub></td>
-    <td align="center"><img src="Yapp%20Stash/characters/jhumki.png" width="50" alt="Jhumki"><br><b>Jhumki</b><br><sub>Swings by every call</sub></td>
+    <td align="center"><img src="yapp-stash/characters/Ringo(main).png" width="50" alt="Ringo"><br><b>Ringo</b><br><sub>Always on the line</sub></td>
+    <td align="center"><img src="yapp-stash/characters/jazz.png" width="50" alt="Jazz"><br><b>Jazz</b><br><sub>Smooth talker</sub></td>
+    <td align="center"><img src="yapp-stash/characters/jhumki.png" width="50" alt="Jhumki"><br><b>Jhumki</b><br><sub>Swings by every call</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="Yapp%20Stash/characters/lilac.png" width="50" alt="Lilac"><br><b>Lilac</b><br><sub>Calm, cool, connected</sub></td>
-    <td align="center"><img src="Yapp%20Stash/characters/kiwi.png" width="50" alt="Kiwi"><br><b>Kiwi</b><br><sub>Fresh news only</sub></td>
-    <td align="center"><img src="Yapp%20Stash/characters/tango.png" width="50" alt="Tango"><br><b>Tango</b><br><sub>Ready to talk</sub></td>
+    <td align="center"><img src="yapp-stash/characters/lilac.png" width="50" alt="Lilac"><br><b>Lilac</b><br><sub>Calm, cool, connected</sub></td>
+    <td align="center"><img src="yapp-stash/characters/kiwi.png" width="50" alt="Kiwi"><br><b>Kiwi</b><br><sub>Fresh news only</sub></td>
+    <td align="center"><img src="yapp-stash/characters/tango.png" width="50" alt="Tango"><br><b>Tango</b><br><sub>Ready to talk</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="Yapp%20Stash/characters/pixel.png" width="50" alt="Pixel"><br><b>Pixel</b><br><sub>Sharp and sassy</sub></td>
-    <td align="center"><img src="Yapp%20Stash/characters/indigo.png" width="50" alt="Indigo"><br><b>Indigo</b><br><sub>Keeps it real</sub></td>
-    <td align="center"><img src="Yapp%20Stash/characters/echo.png" width="50" alt="Echo"><br><b>Echo</b><br><sub>Loud and clear</sub></td>
+    <td align="center"><img src="yapp-stash/characters/pixel.png" width="50" alt="Pixel"><br><b>Pixel</b><br><sub>Sharp and sassy</sub></td>
+    <td align="center"><img src="yapp-stash/characters/indigo.png" width="50" alt="Indigo"><br><b>Indigo</b><br><sub>Keeps it real</sub></td>
+    <td align="center"><img src="yapp-stash/characters/echo.png" width="50" alt="Echo"><br><b>Echo</b><br><sub>Loud and clear</sub></td>
   </tr>
 </table>
 
@@ -128,7 +128,7 @@ Thick black outlines, hard offset shadows (no blur), flat colour, chunky type an
 ```
 yapp/
 ├─ app/                     Android app (Compose UI, fake data layer)
-├─ Yapp Stash/
+├─ yapp-stash/
 │  ├─ banner.svg            Animated README banner
 │  ├─ characters/           The 9 logo characters (main.png = default)
 │  └─ screenshots/          App screenshots used in this README
