@@ -129,7 +129,7 @@ Thick black outlines, hard offset shadows (no blur), flat colour, chunky type an
 yapp/
 ├─ app/                     Android app (Compose UI, fake data layer)
 ├─ yapp-stash/
-│  ├─ banner.svg            Animated README banner
+│  ├─ YappBanner.svg            Animated README banner
 │  ├─ characters/           The 9 logo characters (main.png = default)
 │  └─ screenshots/          App screenshots used in this README
 ├─ docs/                    PRD, TRD and the UI build plan
