@@ -63,7 +63,7 @@ Pick the one that feels like you. The same character shows up as your home scree
 
 <table align="center">
   <tr>
-    <td align="center"><img src="yapp-stash/characters/Ringo(main).png" width="150" alt="Ringo"><br><b>Ringo</b><br><sub>Always on the line</sub></td>
+    <td align="center"><img src="yapp-stash/characters/Ringo(Main).png" width="150" alt="Ringo"><br><b>Ringo</b><br><sub>Always on the line</sub></td>
     <td align="center"><img src="yapp-stash/characters/Jazz.png" width="150" alt="Jazz"><br><b>Jazz</b><br><sub>Smooth talker</sub></td>
     <td align="center"><img src="yapp-stash/characters/Jhumki.png" width="150" alt="Jhumki"><br><b>Jhumki</b><br><sub>Swings by every call</sub></td>
   </tr>
