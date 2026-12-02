@@ -13,12 +13,15 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.yapp.app.core.designsystem.components.LocalAppLogo
 import com.yapp.app.core.designsystem.motion.LocalReducedMotion
 import com.yapp.app.core.designsystem.motion.MotionPrefs
 import com.yapp.app.core.designsystem.theme.YappTheme
 import com.yapp.app.data.fake.DebugFlags
 import com.yapp.app.debug.DebugFlagsSheet
 import com.yapp.app.debug.registerDebugDestinations
+import com.yapp.app.domain.model.AppLogo
+import com.yapp.app.domain.repository.LogoRepository
 import com.yapp.app.navigation.YappNavHost
 import com.yapp.app.navigation.YappRoute
 import dagger.hilt.android.AndroidEntryPoint
@@ -34,12 +37,16 @@ class MainActivity : ComponentActivity() {
     @Inject
     lateinit var debugFlags: DebugFlags
 
+    @Inject
+    lateinit var logoRepository: LogoRepository
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
             val reducedMotion by motionPrefs.reducedFlow.collectAsStateWithLifecycle(initialValue = false)
             val flags by debugFlags.state.collectAsStateWithLifecycle()
+            val currentLogo by logoRepository.current.collectAsStateWithLifecycle(initialValue = AppLogo.Main)
             var showDebugSheet by remember { mutableStateOf(false) }
             val scope = rememberCoroutineScope()
             val baseDensity = LocalDensity.current
@@ -52,7 +59,8 @@ class MainActivity : ComponentActivity() {
             YappTheme {
                 CompositionLocalProvider(
                     LocalReducedMotion provides reducedMotion,
-                    LocalDensity provides effectiveDensity
+                    LocalDensity provides effectiveDensity,
+                    LocalAppLogo provides currentLogo
                 ) {
                     YappNavHost(
                         startDestination = YappRoute.Splash,

@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.yapp.app.R
+import com.yapp.app.core.designsystem.components.YappMascot
 import com.yapp.app.core.designsystem.doodles.SpeechBubbleDoodle
 import com.yapp.app.core.designsystem.motion.LocalReducedMotion
 import com.yapp.app.core.designsystem.motion.MotionTokens
@@ -100,6 +101,8 @@ fun SplashContent(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
+            YappMascot(size = 88.dp)
+            Spacer(Modifier.height(YappSpacing.Md))
             Box(contentAlignment = Alignment.TopEnd) {
                 Row(
                     modifier = Modifier.padding(top = 24.dp, end = 28.dp),

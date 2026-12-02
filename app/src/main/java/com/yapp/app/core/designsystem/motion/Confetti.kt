@@ -48,12 +48,14 @@ private const val MAX_PARTICLES = 40
 fun ConfettiBurst(
     trigger: Int,
     modifier: Modifier = Modifier,
+    particleCount: Int = MAX_PARTICLES,
     reducedMotion: Boolean = LocalReducedMotion.current
 ) {
+    val cappedCount = particleCount.coerceIn(1, MAX_PARTICLES)
     val progress = remember { Animatable(0f) }
-    val particles = remember(trigger) {
+    val particles = remember(trigger, cappedCount) {
         val rng = Random(trigger)
-        List(MAX_PARTICLES) {
+        List(cappedCount) {
             ConfettiParticle(
                 angleRad = rng.nextFloat() * (2f * Math.PI.toFloat()),
                 speed = 0.35f + rng.nextFloat() * 0.65f,

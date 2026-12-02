@@ -40,6 +40,8 @@ import com.yapp.app.core.designsystem.components.BrutalLoadingSkeleton
 import com.yapp.app.core.designsystem.components.BrutalToast
 import com.yapp.app.core.designsystem.components.BrutalToastType
 import com.yapp.app.core.designsystem.components.BrutalToggle
+import com.yapp.app.core.designsystem.components.LocalAppLogo
+import com.yapp.app.core.designsystem.components.YappMascot
 import com.yapp.app.core.designsystem.motion.LocalReducedMotion
 import com.yapp.app.core.designsystem.motion.staggeredEntrance
 import com.yapp.app.core.designsystem.theme.YappColors
@@ -51,6 +53,7 @@ import com.yapp.app.core.designsystem.theme.YappTheme
 fun SettingsScreen(
     onOpenStatus: () -> Unit,
     onOpenPrivacy: () -> Unit,
+    onOpenLogoPicker: () -> Unit = {},
     onLoggedOut: () -> Unit,
     onAccountDeleted: () -> Unit,
     modifier: Modifier = Modifier,
@@ -63,6 +66,7 @@ fun SettingsScreen(
         onToggleReduceMotion = viewModel::setReduceMotion,
         onOpenStatus = onOpenStatus,
         onOpenPrivacy = onOpenPrivacy,
+        onOpenLogoPicker = onOpenLogoPicker,
         onOpenHelp = viewModel::openHelp,
         onDismissHelp = viewModel::dismissHelp,
         onRequestClearLog = viewModel::requestClearLog,
@@ -86,6 +90,7 @@ fun SettingsContent(
     onToggleReduceMotion: (Boolean) -> Unit,
     onOpenStatus: () -> Unit,
     onOpenPrivacy: () -> Unit,
+    onOpenLogoPicker: () -> Unit = {},
     onOpenHelp: () -> Unit,
     onDismissHelp: () -> Unit,
     onRequestClearLog: () -> Unit,
@@ -158,6 +163,47 @@ fun SettingsContent(
                             Text(
                                 text = stringResource(R.string.settings_dont_store_body),
                                 style = YappTextStyles.Body
+                            )
+                        }
+                    }
+
+                    // App logo row
+                    val currentLogo = LocalAppLogo.current
+                    BrutalCard(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .staggeredEntrance(index = 1, reducedMotion = reducedMotion)
+                            .clickable(onClick = onOpenLogoPicker),
+                        color = YappColors.Lavender
+                    ) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .defaultMinSize(minHeight = YappSpacing.MinTouchTarget)
+                                .padding(horizontal = YappSpacing.Base, vertical = YappSpacing.Md),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(YappSpacing.Md)
+                            ) {
+                                YappMascot(size = 40.dp)
+                                Column {
+                                    Text(
+                                        text = stringResource(R.string.settings_app_logo),
+                                        style = YappTextStyles.Title
+                                    )
+                                    Text(
+                                        text = currentLogo.displayName,
+                                        style = YappTextStyles.Label.copy(color = YappColors.Muted)
+                                    )
+                                }
+                            }
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+                                contentDescription = null,
+                                tint = YappColors.Ink
                             )
                         }
                     }

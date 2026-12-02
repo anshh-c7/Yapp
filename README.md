@@ -486,3 +486,13 @@ When the UI is approved, the next step swaps the fake implementations for real o
 | `FakeActivityRepository` | Backend `/v1/activity` |
 
 Keep the interfaces stable. If the UI needs a change to an interface during these phases, note it here so the backend plan stays in sync.
+
+---
+
+## 12. Logo switcher
+
+Yapp supports 9 selectable mascot logos (`Ringo` as default `main`, plus `Jazz`, `Jhumki`, `Lilac`, `Kiwi`, `Tango`, `Pixel`, `Indigo`, and `Echo`), each backed by an adaptive launcher icon (`#FFF6E5` cream background + 18% inset foreground):
+
+- **Activity aliases (`AndroidManifest.xml`):** `MainActivity` is exported without a `LAUNCHER` filter; 9 `<activity-alias>` entries (`LogoMain` enabled by default, all others disabled) point to `.MainActivity` with their own adaptive icons.
+- **Repository (`LogoRepository` / `LogoRepositoryImpl`):** Persists the selected `AppLogo.id` in DataStore, serialises `select()` calls with a `Mutex`, enables the target alias before disabling others (`DONT_KILL_APP`), and reconciles alias state on app start in `YappApplication`.
+- **Mascot & Picker (`YappMascot`, `LogoPickerScreen`):** `YappMascot` observes `LogoRepository.current` via `LocalAppLogo` so Splash, the Home avatar, Settings (`App logo`), and empty states update immediately with a `SpringBouncy` flip. `LogoPickerScreen` (`logo_picker`) presents a 3-column neubrutalist grid with pop + 20-particle confetti on selection and shake on re-tap.

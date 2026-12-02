@@ -155,4 +155,11 @@
     <string name="privacy_title">Privacy</string>
     <string name="privacy_control_title">You stay in control</string>
     <string name="privacy_control_body">You can turn off call forwarding or delete your account and greetings at any time with one tap.</string>
+
+    <!-- Logo switcher -->
+    <string name="logo_picker_title">Pick your Yapp</string>
+    <string name="logo_picker_in_use">In use</string>
+    <string name="logo_picker_toast_updated">Logo updated. Your home screen icon may take a few seconds to refresh.</string>
+    <string name="logo_picker_toast_error">Couldn\'t update logo right now. Kept your current one.</string>
+    <string name="settings_app_logo">App logo</string>
 </resources>

@@ -43,6 +43,9 @@ sealed interface YappRoute {
     data object Privacy : YappRoute
 
     @Serializable
+    data object LogoPicker : YappRoute
+
+    @Serializable
     data object MotionLab : YappRoute
 
     @Serializable

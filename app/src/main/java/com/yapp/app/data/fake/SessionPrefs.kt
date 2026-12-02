@@ -24,9 +24,13 @@ class SessionPrefs @Inject constructor(
     private val userIdKey = stringPreferencesKey("user_id")
     private val userNameKey = stringPreferencesKey("user_name")
     private val userPhoneKey = stringPreferencesKey("user_phone")
+    private val selectedLogoIdKey = stringPreferencesKey("selected_logo_id")
 
     val seenOnboarding: Flow<Boolean> = context.sessionDataStore.data
         .map { prefs -> prefs[seenOnboardingKey] ?: false }
+
+    val selectedLogoId: Flow<String> = context.sessionDataStore.data
+        .map { prefs -> prefs[selectedLogoIdKey] ?: "main" }
 
     val sessionUser: Flow<User?> = context.sessionDataStore.data
         .map { prefs ->
@@ -51,6 +55,12 @@ class SessionPrefs @Inject constructor(
             prefs[userIdKey] = user.id
             prefs[userNameKey] = user.name
             prefs[userPhoneKey] = user.phone
+        }
+    }
+
+    suspend fun saveSelectedLogoId(id: String) {
+        context.sessionDataStore.edit { prefs ->
+            prefs[selectedLogoIdKey] = id
         }
     }
 

@@ -3,6 +3,7 @@ package com.yapp.app.data.fake
 import com.yapp.app.domain.repository.ActivityRepository
 import com.yapp.app.domain.repository.AuthRepository
 import com.yapp.app.domain.repository.ForwardingManager
+import com.yapp.app.domain.repository.LogoRepository
 import com.yapp.app.domain.repository.ScenarioRepository
 import com.yapp.app.domain.repository.TestCallRepository
 import com.yapp.app.domain.repository.VoiceRepository
@@ -39,4 +40,8 @@ abstract class FakeDataModule {
     @Binds
     @Singleton
     abstract fun bindTestCallRepository(impl: FakeTestCallRepository): TestCallRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindLogoRepository(impl: LogoRepositoryImpl): LogoRepository
 }

@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -31,7 +32,10 @@ import androidx.compose.material.icons.automirrored.rounded.CallMissed
 import androidx.compose.material.icons.rounded.PhoneDisabled
 import androidx.compose.material.icons.rounded.PhoneInTalk
 import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
@@ -55,8 +59,8 @@ import com.yapp.app.core.designsystem.components.BrutalSurface
 import com.yapp.app.core.designsystem.components.CircleIconButton
 import com.yapp.app.core.designsystem.components.DotGridChart
 import com.yapp.app.core.designsystem.components.StatusBanner
+import com.yapp.app.core.designsystem.components.YappMascot
 import com.yapp.app.core.designsystem.doodles.AsteriskDoodle
-import com.yapp.app.core.designsystem.doodles.PhoneMascotDoodle
 import com.yapp.app.core.designsystem.motion.LocalReducedMotion
 import com.yapp.app.core.designsystem.motion.MotionTokens
 import com.yapp.app.core.designsystem.motion.rememberCountUpValue
@@ -77,6 +81,8 @@ fun HomeScreen(
     onOpenScenario: (ScenarioType) -> Unit,
     onOpenTestCall: () -> Unit,
     onOpenStatus: () -> Unit,
+    onOpenLogoPicker: () -> Unit = {},
+    onOpenSettings: () -> Unit = {},
     onOpenDebugFlags: () -> Unit = {},
     modifier: Modifier = Modifier,
     viewModel: HomeViewModel = hiltViewModel()
@@ -88,6 +94,8 @@ fun HomeScreen(
         onOpenScenario = onOpenScenario,
         onOpenTestCall = onOpenTestCall,
         onOpenStatus = onOpenStatus,
+        onOpenLogoPicker = onOpenLogoPicker,
+        onOpenSettings = onOpenSettings,
         onOpenDebugFlags = onOpenDebugFlags,
         onRefresh = viewModel::refresh,
         onRetry = viewModel::retry,
@@ -107,6 +115,8 @@ fun HomeContent(
     onRetry: () -> Unit,
     onEntrancePlayed: () -> Unit,
     modifier: Modifier = Modifier,
+    onOpenLogoPicker: () -> Unit = {},
+    onOpenSettings: () -> Unit = {},
     onOpenDebugFlags: () -> Unit = {}
 ) {
     val reducedMotion = LocalReducedMotion.current
@@ -171,6 +181,8 @@ fun HomeContent(
                 onOpenScenario = onOpenScenario,
                 onOpenTestCall = onOpenTestCall,
                 onOpenStatus = onOpenStatus,
+                onOpenLogoPicker = onOpenLogoPicker,
+                onOpenSettings = onOpenSettings,
                 onOpenDebugFlags = onOpenDebugFlags,
                 onEntrancePlayed = onEntrancePlayed
             )
@@ -186,6 +198,8 @@ private fun HomeBody(
     onOpenScenario: (ScenarioType) -> Unit,
     onOpenTestCall: () -> Unit,
     onOpenStatus: () -> Unit,
+    onOpenLogoPicker: () -> Unit,
+    onOpenSettings: () -> Unit,
     onOpenDebugFlags: () -> Unit,
     onEntrancePlayed: () -> Unit
 ) {
@@ -288,7 +302,51 @@ private fun HomeBody(
                         onLongClick = onOpenDebugFlags
                     )
             )
-            AsteriskDoodle(modifier = Modifier.size(30.dp))
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(YappSpacing.Xs)
+            ) {
+                val avatarSharedModifier = if (sharedScope != null && visScope != null) {
+                    with(sharedScope) {
+                        Modifier.sharedBounds(
+                            sharedContentState = rememberSharedContentState(key = "yapp-logo-avatar"),
+                            animatedVisibilityScope = visScope
+                        )
+                    }
+                } else {
+                    Modifier
+                }
+                BrutalSurface(
+                    modifier = avatarSharedModifier
+                        .defaultMinSize(
+                            minWidth = YappSpacing.MinTouchTarget,
+                            minHeight = YappSpacing.MinTouchTarget
+                        )
+                        .clickable(onClick = onOpenLogoPicker),
+                    shape = YappShapes.Circle,
+                    color = YappColors.Lavender
+                ) {
+                    Box(
+                        modifier = Modifier.size(44.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        YappMascot(size = 38.dp)
+                    }
+                }
+                IconButton(
+                    onClick = onOpenSettings,
+                    modifier = Modifier.defaultMinSize(
+                        minWidth = YappSpacing.MinTouchTarget,
+                        minHeight = YappSpacing.MinTouchTarget
+                    )
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Settings,
+                        contentDescription = stringResource(R.string.settings_title),
+                        tint = YappColors.Ink
+                    )
+                }
+            }
         }
 
         // Status banner
@@ -485,7 +543,7 @@ private fun HomeEmptyState(onWriteFirst: () -> Unit) {
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(YappSpacing.Md)
             ) {
-                PhoneMascotDoodle()
+                YappMascot(size = 88.dp)
                 Text(stringResource(R.string.home_empty_title), style = YappTextStyles.Headline)
                 Text(
                     stringResource(R.string.home_empty_body),

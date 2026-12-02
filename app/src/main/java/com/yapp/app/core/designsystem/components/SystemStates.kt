@@ -28,7 +28,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.yapp.app.R
-import com.yapp.app.core.designsystem.doodles.PhoneMascotDoodle
 import com.yapp.app.core.designsystem.motion.LocalReducedMotion
 import com.yapp.app.core.designsystem.theme.YappColors
 import com.yapp.app.core.designsystem.theme.YappShapes
@@ -123,7 +122,7 @@ fun BrutalEmptyState(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(YappSpacing.Md)
             ) {
-                PhoneMascotDoodle()
+                YappMascot(size = 88.dp)
                 Text(text = title, style = YappTextStyles.Headline, textAlign = TextAlign.Center)
                 Text(
                     text = body,

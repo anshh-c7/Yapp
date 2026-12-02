@@ -38,6 +38,7 @@ import com.yapp.app.feature.activity.ActivityScreen
 import com.yapp.app.feature.auth.OtpScreen
 import com.yapp.app.feature.auth.SignInScreen
 import com.yapp.app.feature.home.HomeScreen
+import com.yapp.app.feature.logos.LogoPickerScreen
 import com.yapp.app.feature.onboarding.OnboardingScreen
 import com.yapp.app.feature.onboarding.SplashScreen
 import com.yapp.app.feature.scenario.ScenarioEditorScreen
@@ -164,6 +165,16 @@ fun YappNavHost(
                                 onOpenStatus = {
                                     navController.navigate(YappRoute.Status)
                                 },
+                                onOpenLogoPicker = {
+                                    navController.navigate(YappRoute.LogoPicker)
+                                },
+                                onOpenSettings = {
+                                    navController.navigate(YappRoute.Settings) {
+                                        popUpTo<YappRoute.Home> { saveState = true }
+                                        launchSingleTop = true
+                                        restoreState = true
+                                    }
+                                },
                                 onOpenDebugFlags = onOpenDebugFlags
                             )
                         }
@@ -259,6 +270,7 @@ fun YappNavHost(
                             SettingsScreen(
                                 onOpenStatus = { navController.navigate(YappRoute.Status) },
                                 onOpenPrivacy = { navController.navigate(YappRoute.Privacy) },
+                                onOpenLogoPicker = { navController.navigate(YappRoute.LogoPicker) },
                                 onLoggedOut = {
                                     wipeController.navigateWithWipe {
                                         navController.navigate(YappRoute.SignIn) {
@@ -280,6 +292,12 @@ fun YappNavHost(
                     composable<YappRoute.Privacy> {
                         CompositionLocalProvider(LocalNavAnimatedVisibilityScope provides this) {
                             PrivacyScreen(onBack = { navController.popBackStack() })
+                        }
+                    }
+
+                    composable<YappRoute.LogoPicker> {
+                        CompositionLocalProvider(LocalNavAnimatedVisibilityScope provides this) {
+                            LogoPickerScreen(onBack = { navController.popBackStack() })
                         }
                     }
 
