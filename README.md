@@ -63,19 +63,19 @@ Pick the one that feels like you. The same character shows up as your home scree
 
 <table align="center">
   <tr>
-    <td align="center"><img src="Yapp%20Stash/characters/Ringo(main).png" width="150" alt="Ringo"><br><b>Ringo</b><br><sub>Always on the line</sub></td>
-    <td align="center"><img src="Yapp%20Stash/characters/jazz.png" width="150" alt="Jazz"><br><b>Jazz</b><br><sub>Smooth talker</sub></td>
-    <td align="center"><img src="Yapp%20Stash/characters/jhumki.png" width="150" alt="Jhumki"><br><b>Jhumki</b><br><sub>Swings by every call</sub></td>
+    <td align="center"><img src="Yapp%20Stash/characters/Ringo(main).png" width="50" alt="Ringo"><br><b>Ringo</b><br><sub>Always on the line</sub></td>
+    <td align="center"><img src="Yapp%20Stash/characters/jazz.png" width="50" alt="Jazz"><br><b>Jazz</b><br><sub>Smooth talker</sub></td>
+    <td align="center"><img src="Yapp%20Stash/characters/jhumki.png" width="50" alt="Jhumki"><br><b>Jhumki</b><br><sub>Swings by every call</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="Yapp%20Stash/characters/lilac.png" width="150" alt="Lilac"><br><b>Lilac</b><br><sub>Calm, cool, connected</sub></td>
-    <td align="center"><img src="Yapp%20Stash/characters/kiwi.png" width="150" alt="Kiwi"><br><b>Kiwi</b><br><sub>Fresh news only</sub></td>
-    <td align="center"><img src="Yapp%20Stash/characters/tango.png" width="150" alt="Tango"><br><b>Tango</b><br><sub>Ready to talk</sub></td>
+    <td align="center"><img src="Yapp%20Stash/characters/lilac.png" width="50" alt="Lilac"><br><b>Lilac</b><br><sub>Calm, cool, connected</sub></td>
+    <td align="center"><img src="Yapp%20Stash/characters/kiwi.png" width="50" alt="Kiwi"><br><b>Kiwi</b><br><sub>Fresh news only</sub></td>
+    <td align="center"><img src="Yapp%20Stash/characters/tango.png" width="50" alt="Tango"><br><b>Tango</b><br><sub>Ready to talk</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="Yapp%20Stash/characters/pixel.png" width="150" alt="Pixel"><br><b>Pixel</b><br><sub>Sharp and sassy</sub></td>
-    <td align="center"><img src="Yapp%20Stash/characters/indigo.png" width="150" alt="Indigo"><br><b>Indigo</b><br><sub>Keeps it real</sub></td>
-    <td align="center"><img src="Yapp%20Stash/characters/echo.png" width="150" alt="Echo"><br><b>Echo</b><br><sub>Loud and clear</sub></td>
+    <td align="center"><img src="Yapp%20Stash/characters/pixel.png" width="50" alt="Pixel"><br><b>Pixel</b><br><sub>Sharp and sassy</sub></td>
+    <td align="center"><img src="Yapp%20Stash/characters/indigo.png" width="50" alt="Indigo"><br><b>Indigo</b><br><sub>Keeps it real</sub></td>
+    <td align="center"><img src="Yapp%20Stash/characters/echo.png" width="50" alt="Echo"><br><b>Echo</b><br><sub>Loud and clear</sub></td>
   </tr>
 </table>
 
